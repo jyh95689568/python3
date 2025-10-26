@@ -1,8 +1,5 @@
 import pandas as pd
 dataroot = './cora'
-content = pd.read_csv(f'{dataroot}/cora.content',sep='\t')
-cites = pd.read_csv(f'{dataroot}/cora.cites',sep='\t')
-
 import torch
 from torch.utils.data import Dataset
 from torch.utils.data import DataLoader
@@ -24,12 +21,7 @@ class MyDataset(Dataset):
         features = torch.tensor(self.features[index],dtype=torch.float)
         label = torch.tensor(self.labels[index],dtype=torch.long)
         return features,label
-    
-    
-    
 dataset = MyDataset(content=content,cites=cites)
-DataLoader = DataLoader(dataset,batch_size=16, shuffle=True,drop_last=False,num_workers=2)
-
 print(len(dataset))
 
 
